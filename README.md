@@ -86,6 +86,18 @@ Usage: ./patcher.py [-p] [-e /path/to/exclude_file] [-E] [-a] [-r] [-l] [-U <use
 -v                          => Display Version and Exit.
 ```
 
+## Troubleshooting
+### Patch upload hangs on XenServer 7.1+ ("Internal Upload..." never completes)
+On XenServer 7.1 patches are deployed to a path in the pool's DefaultSR; if the pool has no DefaultSR set (e.g. a pool with only local storage), the patch upload will fail or hang. Set a DefaultSR to fix it — commands from @vmpr in issue #72, confirmed working there by @benze and @inflatador:
+
+```
+xe pool-list   # note the uuid of your pool
+xe sr-list     # note the uuids of your SRs
+xe pool-param-set uuid=< uuid of your pool > default-SR=< uuid of your SR, which you want to use >
+```
+
+@inflatador also noted the upload works if you manually specify an sr-uuid to the patch upload command.
+
 citrix_xenserver_patch_checker
 ==============================
 
